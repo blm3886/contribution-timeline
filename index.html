@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contribution Timeline — Ben Fern</title>
+<meta name="description" content="Ben Fern's full GitHub contribution history — drag to scroll across the years." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#21262d; --text:#c9d1d9; --muted:#8b949e; --accent:#8b5cf6; --cyan:#06b6d4;
+    --l0:#161b22; --l1:#0e4429; --l2:#006d32; --l3:#26a641; --l4:#39d353;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #1b2233 0%, var(--bg) 55%);
+    color:var(--text); font-family:"Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    min-height:100vh; padding:22px 14px 40px; display:flex; flex-direction:column; align-items:center; gap:16px;
+  }
+  h1{
+    font-size:clamp(18px,4vw,26px); margin:4px 0 0; text-align:center; font-weight:700; letter-spacing:.5px;
+    background:linear-gradient(90deg,#6366f1,#8b5cf6,#06b6d4); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{color:var(--muted); font-size:12px; text-align:center; margin-top:-8px}
+  .stats{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 16px; text-align:center; min-width:96px}
+  .stat b{display:block; font-size:20px} .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px}
+  .wrap{width:min(980px,96vw); background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 12px 10px; box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .hint{font-size:11px; color:var(--muted); text-align:center; margin:0 0 10px; user-select:none}
+  .hint b{color:var(--accent)}
+  .calScroll{overflow-x:auto; overflow-y:hidden; cursor:grab; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; padding-bottom:6px}
+  .calScroll.drag{cursor:grabbing}
+  .calScroll::-webkit-scrollbar{height:8px}
+  .calScroll::-webkit-scrollbar-thumb{background:var(--accent); border-radius:8px}
+  .calScroll::-webkit-scrollbar-track{background:#0d1117}
+  .cal{position:relative; display:inline-block; padding-top:18px; padding-left:30px}
+  .months{position:absolute; top:0; left:30px; height:16px}
+  .months span{position:absolute; font-size:10px; color:var(--muted); white-space:nowrap}
+  .daylabels{position:absolute; left:0; top:18px; display:grid; grid-auto-rows:15px; font-size:9px; color:var(--muted)}
+  .daylabels span{line-height:13px}
+  svg{display:block}
+  rect.cell{rx:2; ry:2}
+  rect.cell:hover{stroke:#fff; stroke-width:1px}
+  .yearsep{stroke:#30363d; stroke-width:1; stroke-dasharray:2 3}
+  .yearlabel{fill:var(--cyan); font-size:10px; font-weight:700}
+  .legend{display:flex; align-items:center; gap:6px; justify-content:flex-end; font-size:11px; color:var(--muted); margin-top:8px; padding-right:4px}
+  .legend i{width:12px; height:12px; border-radius:3px; display:inline-block}
+  #tip{
+    position:fixed; pointer-events:none; z-index:20; background:#1b2130; border:1px solid var(--line);
+    color:var(--text); font-size:12px; padding:6px 9px; border-radius:7px; transform:translate(-50%,-130%);
+    opacity:0; transition:opacity .08s; white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,.5);
+  }
+  #tip b{color:var(--l4)}
+  .foot{color:var(--muted); font-size:12px; text-align:center}
+  .foot a{color:var(--cyan); text-decoration:none} .foot a:hover{text-decoration:underline}
+  .loading{color:var(--muted); font-size:13px; padding:30px}
+</style>
+</head>
+<body>
+  <h1>📈 Contribution Timeline</h1>
+  <div class="sub">Every GitHub contribution since 2022 — drag to travel across time.</div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="wrap">
+    <p class="hint">◀ <b>drag</b> / scroll / swipe to move across the <b>days axis</b> ▶ &nbsp;·&nbsp; hover a day for details</p>
+    <div class="calScroll" id="scroll">
+      <div class="loading" id="loading">Loading contributions…</div>
+      <div class="cal" id="cal" style="display:none"></div>
+    </div>
+    <div class="legend">
+      Less
+      <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i>
+      <i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i>
+      More
+    </div>
+  </div>
+
+  <div class="foot">
+    <a href="https://github.com/blm3886" target="_blank" rel="noopener">@blm3886</a> ·
+    also try the <a href="https://blm3886.github.io/contribution-snake/" target="_blank" rel="noopener">playable snake</a> ·
+    data via <a href="https://github-contributions-api.jogruber.de/" target="_blank" rel="noopener">contributions API</a>
+  </div>
+
+  <div id="tip"></div>
+
+<script>
+(() => {
+  const USER = 'blm3886';
+  const CELL = 13, GAP = 3, STEP = CELL + GAP, ROWS = 7;
+  const COLORS = ['--l0','--l1','--l2','--l3','--l4'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const scroll = document.getElementById('scroll');
+  const cal = document.getElementById('cal');
+  const loading = document.getElementById('loading');
+  const tip = document.getElementById('tip');
+
+  fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=all`)
+    .then(r => r.json())
+    .then(d => render(d))
+    .catch(e => { loading.textContent = 'Could not load contributions. ' + e.message; });
+
+  function levelFor(count, max){
+    if(count<=0) return 0;
+    const q = count / (max||1);
+    if(q > 0.5) return 4; if(q > 0.25) return 3; if(q > 0.1) return 2; return 1;
+  }
+
+  function render(data){
+    let days = (data.contributions||[]).slice().sort((a,b)=> a.date < b.date ? -1 : 1);
+    // the API returns the whole current year, so drop future (all-zero) days past today
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    days = days.filter(d => d.date <= todayStr);
+    if(!days.length){ loading.textContent='No contribution data found.'; return; }
+    const maxCount = days.reduce((m,x)=>Math.max(m,x.count),0);
+    const total = days.reduce((s,x)=>s+x.count,0);
+
+    // pad so the first cell starts on the correct weekday (Sun=0)
+    const first = new Date(days[0].date+'T00:00:00');
+    const padStart = first.getDay();
+    const cells = [];
+    for(let i=0;i<padStart;i++) cells.push(null);
+    for(const d of days) cells.push(d);
+
+    const weeks = Math.ceil(cells.length / ROWS);
+    const width = 30 + weeks*STEP + 6;
+    const height = 18 + ROWS*STEP;
+
+    const svgNS='http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS,'svg');
+    svg.setAttribute('width', width); svg.setAttribute('height', height);
+
+    // day-of-week labels
+    const dayL = document.createElementNS(svgNS,'g');
+    ['','Mon','','Wed','','Fri',''].forEach((t,i)=>{ if(!t)return;
+      const tx=document.createElementNS(svgNS,'text'); tx.setAttribute('x',0); tx.setAttribute('y',18+i*STEP+CELL-3);
+      tx.setAttribute('fill','#8b949e'); tx.setAttribute('font-size','9'); tx.textContent=t; svg.appendChild(tx);
+    });
+
+    let lastMonth=-1, lastYear=-1;
+    for(let w=0; w<weeks; w++){
+      for(let r=0; r<ROWS; r++){
+        const idx=w*ROWS+r; const c=cells[idx]; if(c===undefined) continue;
+        const x=30+w*STEP, y=18+r*STEP;
+        const rect=document.createElementNS(svgNS,'rect');
+        rect.setAttribute('class','cell'); rect.setAttribute('x',x); rect.setAttribute('y',y);
+        rect.setAttribute('width',CELL); rect.setAttribute('height',CELL);
+        rect.setAttribute('rx',2); rect.setAttribute('ry',2);
+        if(c===null){ rect.setAttribute('fill','transparent'); }
+        else {
+          const lvl=levelFor(c.count,maxCount);
+          rect.setAttribute('fill',COLORS[lvl]);
+          rect.dataset.date=c.date; rect.dataset.count=c.count;
+          rect.addEventListener('mouseenter',showTip); rect.addEventListener('mouseleave',hideTip);
+          rect.addEventListener('mousemove',moveTip);
+        }
+        svg.appendChild(rect);
+
+        // month label at first row of a week that starts a new month
+        if(c && r===0){
+          const dt=new Date(c.date+'T00:00:00'); const m=dt.getMonth(), yr=dt.getFullYear();
+          if(m!==lastMonth){
+            const tx=document.createElementNS(svgNS,'text'); tx.setAttribute('x',30+w*STEP); tx.setAttribute('y',12);
+            tx.setAttribute('fill','#8b949e'); tx.setAttribute('font-size','10'); tx.textContent=MON[m]; svg.appendChild(tx);
+            lastMonth=m;
+          }
+          if(yr!==lastYear && w>0){
+            const ln=document.createElementNS(svgNS,'line'); ln.setAttribute('class','yearsep');
+            ln.setAttribute('x1',30+w*STEP-GAP/1.2); ln.setAttribute('y1',16);
+            ln.setAttribute('x2',30+w*STEP-GAP/1.2); ln.setAttribute('y2',height);
+            svg.appendChild(ln);
+            const yl=document.createElementNS(svgNS,'text'); yl.setAttribute('class','yearlabel');
+            yl.setAttribute('x',30+w*STEP+2); yl.setAttribute('y',height-2); yl.textContent=yr; svg.appendChild(yl);
+            lastYear=yr;
+          } else if(lastYear===-1){ lastYear=yr; }
+        }
+      }
+    }
+
+    cal.appendChild(svg); loading.style.display='none'; cal.style.display='inline-block';
+
+    // stats
+    const cur = currentStreak(days), best = bestStreak(days), bestDay = days.reduce((m,x)=>x.count>m.count?x:m, days[0]);
+    document.getElementById('stats').innerHTML =
+      stat(total.toLocaleString(),'Total') + stat((data.total?.[String(new Date().getFullYear())]||thisYear(days)).toLocaleString(),'This year') +
+      stat(cur+'🔥','Current streak') + stat(best,'Best streak') + stat(bestDay.count,'Best day');
+
+    // start scrolled to the most recent (right edge)
+    requestAnimationFrame(()=>{ scroll.scrollLeft = scroll.scrollWidth; });
+  }
+
+  function thisYear(days){ const y=String(new Date().getFullYear()); return days.filter(d=>d.date.startsWith(y)).reduce((s,x)=>s+x.count,0); }
+  function currentStreak(days){ let s=0; for(let i=days.length-1;i>=0;i--){ if(days[i].count>0)s++; else break; } return s; }
+  function bestStreak(days){ let b=0,c=0; for(const d of days){ if(d.count>0){c++; b=Math.max(b,c);} else c=0; } return b; }
+  function stat(v,l){ return `<div class="stat"><b>${v}</b><span>${l}</span></div>`; }
+
+  function showTip(e){ moveTip(e); tip.style.opacity=1; }
+  function hideTip(){ tip.style.opacity=0; }
+  function moveTip(e){
+    const r=e.target; const n=+r.dataset.count; const dt=new Date(r.dataset.date+'T00:00:00');
+    const ds=dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+    tip.innerHTML=`<b>${n}</b> contribution${n===1?'':'s'} · ${ds}`;
+    tip.style.left=e.clientX+'px'; tip.style.top=e.clientY+'px';
+  }
+
+  // drag-to-pan across the days axis
+  let down=false, startX=0, startScroll=0, moved=false;
+  scroll.addEventListener('pointerdown', e=>{ down=true; moved=false; startX=e.clientX; startScroll=scroll.scrollLeft; scroll.classList.add('drag'); });
+  window.addEventListener('pointerup', ()=>{ down=false; scroll.classList.remove('drag'); });
+  window.addEventListener('pointermove', e=>{ if(!down)return; const dx=e.clientX-startX; if(Math.abs(dx)>3)moved=true; scroll.scrollLeft=startScroll-dx; });
+  // vertical wheel -> horizontal pan
+  scroll.addEventListener('wheel', e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ scroll.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
+})();
+</script>
+</body>
+</html>
